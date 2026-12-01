@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://d3vwxoidwydf3"]
+
+[ext_resource type="Script" uid="uid://0gn2dcdd63wm" path="res://minigames/cooking.gd" id="1_cooking"]
+[ext_resource type="AudioStream" uid="uid://c8a0ehe2lrph5" path="res://sound/cooking_ding.mp3" id="2_hit"]
+[ext_resource type="AudioStream" uid="uid://duj0ojrvfu1tg" path="res://sound/buzz.mp3" id="3_miss"]
+[ext_resource type="AudioStream" uid="uid://cowgnwqasl0hy" path="res://sound/cooking.mp3" id="4_cooking"]
+
+[node name="CookingActivity" type="Control" unique_id=1993041452]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cooking")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=1472903707]
+stream = ExtResource("2_hit")
+volume_db = -8.0
+
+[node name="MissSound" type="AudioStreamPlayer" parent="." unique_id=1774165731]
+stream = ExtResource("3_miss")
+volume_db = -14.0
+
+[node name="CookingSound" type="AudioStreamPlayer" parent="." unique_id=1934730094]
+stream = ExtResource("4_cooking")
+volume_db = -20.0
+
+[node name="Dim" type="ColorRect" parent="." unique_id=343458407]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1243692366]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=883142105]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel" unique_id=1270385842]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel/Margin" unique_id=1252127877]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Summary" type="Label" parent="Center/Panel/Margin/Content" unique_id=730489002]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Pans" type="HBoxContainer" parent="Center/Panel/Margin/Content" unique_id=1168083306]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Pan1Column" type="VBoxContainer" parent="Center/Panel/Margin/Content/Pans" unique_id=1738730880]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Pan1" type="Button" parent="Center/Panel/Margin/Content/Pans/Pan1Column" unique_id=355991434]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 32)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "1"
+
+[node name="Track1" type="ColorRect" parent="Center/Panel/Margin/Content/Pans/Pan1Column" unique_id=1424592253]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 20)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="ReadyZone" type="ColorRect" parent="Center/Panel/Margin/Content/Pans/Pan1Column/Track1" unique_id=201149619]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6153846
+anchor_right = 0.7692308
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.25, 0.55, 0.3, 1)
+
+[node name="Marker" type="ColorRect" parent="Center/Panel/Margin/Content/Pans/Pan1Column/Track1" unique_id=590457584]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 4.0
+mouse_filter = 2
+color = Color(0.95, 0.95, 0.95, 1)
+
+[node name="Pan2Column" type="VBoxContainer" parent="Center/Panel/Margin/Content/Pans" unique_id=719110595]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Pan2" type="Button" parent="Center/Panel/Margin/Content/Pans/Pan2Column" unique_id=112716959]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 32)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "2"
+
+[node name="Track2" type="ColorRect" parent="Center/Panel/Margin/Content/Pans/Pan2Column" unique_id=1144983257]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 20)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="ReadyZone" type="ColorRect" parent="Center/Panel/Margin/Content/Pans/Pan2Column/Track2" unique_id=1381005918]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6153846
+anchor_right = 0.7692308
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.25, 0.55, 0.3, 1)
+
+[node name="Marker" type="ColorRect" parent="Center/Panel/Margin/Content/Pans/Pan2Column/Track2" unique_id=149526535]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 4.0
+mouse_filter = 2
+color = Color(0.95, 0.95, 0.95, 1)
+
+[node name="Hint" type="Label" parent="Center/Panel/Margin/Content" unique_id=498587735]
+layout_mode = 2
+text = "1 / 2 to Swap        Space to Cook"
+horizontal_alignment = 1

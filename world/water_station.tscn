@@ -1,12 +1,13 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://world/water_station.gd" id="1_station"]
+[ext_resource type="Texture2D" path="res://art/water_filter.png" id="2_filter"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_reach"]
 radius = 64.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_station"]
-size = Vector2(32, 32)
+size = Vector2(64, 64)
 
 [node name="WaterStation" type="Area2D"]
 collision_layer = 0
@@ -20,15 +21,16 @@ shape = SubResource("CircleShape2D_reach")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
 shape = SubResource("RectangleShape2D_station")
 
-[node name="Block" type="Polygon2D" parent="."]
-color = Color(0.8, 0.7, 0.3, 1)
-polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("2_filter")
 
 [node name="Name" type="Label" parent="."]
 offset_left = -60.0
-offset_top = -42.0
+offset_top = -56.0
 offset_right = 60.0
-offset_bottom = -22.0
+offset_bottom = -36.0
 theme_override_font_sizes/font_size = 14
 text = "Water filter"
 horizontal_alignment = 1
@@ -37,9 +39,9 @@ horizontal_alignment = 1
 visible = false
 z_index = 1
 offset_left = -90.0
-offset_top = 24.0
+offset_top = 40.0
 offset_right = 90.0
-offset_bottom = 44.0
+offset_bottom = 60.0
 theme_override_font_sizes/font_size = 14
 theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.1, 1)
 theme_override_constants/outline_size = 2

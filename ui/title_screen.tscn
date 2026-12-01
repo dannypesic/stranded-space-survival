@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cijvkspwrdm0a"]
+
+[ext_resource type="Script" uid="uid://ddnjkqqj5ij8o" path="res://ui/title_screen.gd" id="1_title"]
+
+[sub_resource type="Theme" id="Theme_title"]
+default_font_size = 14
+
+[node name="TitleScreen" type="Control" unique_id=256049984]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_title")
+script = ExtResource("1_title")
+
+[node name="Background" type="ColorRect" parent="." unique_id=506768514]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.08, 0.08, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1720922305]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Center" unique_id=1229642725]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Center/Content" unique_id=1705518731]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Space"
+horizontal_alignment = 1
+
+[node name="Instructions" type="Label" parent="Center/Content" unique_id=1964885754]
+layout_mode = 2
+text = "You are stranded in between Earth and Mars as the sole survivor of a spacecraft accident.
+Harvest water, cook food, and repair your ship to stay alive.
+Fuel your engine, research Martian artifacts, and make upgrades to assist your journey home."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Start" type="Button" parent="Center/Content" unique_id=745801481]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Start"

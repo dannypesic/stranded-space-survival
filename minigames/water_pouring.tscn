@@ -123,5 +123,5 @@ color = Color(0.25, 0.45, 0.6, 1)
 
 [node name="Hint" type="Label" parent="Center/Panel/Margin/Content" unique_id=1166553482]
 layout_mode = 2
-text = "Hold Space · Esc to close"
+text = "Space to Float"
 horizontal_alignment = 1

@@ -10,7 +10,7 @@ const MINUTES_PER_DAY: int = 24 * MINUTES_PER_HOUR
 
 @export_range(0, 23) var starting_hour: int = 8
 @export_range(0, 59) var starting_minute: int = 0
-@export_range(0.0, 60.0, 0.25, "or_greater") var game_minutes_per_second: float = 1.0
+@export_range(0.0, 60.0, 0.25, "or_greater") var game_minutes_per_second: float = 3.0
 @export_range(0.0, 60.0, 0.25, "or_greater") var speed_multiplier: float = 1.0
 
 var paused: bool = false

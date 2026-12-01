@@ -1,8 +1,13 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Texture2D" path="res://art/floor.png" id="1_floor"]
 [ext_resource type="Texture2D" path="res://art/wall.png" id="3_wall"]
 [ext_resource type="PackedScene" path="res://world/water_station.tscn" id="2_station"]
+[ext_resource type="Texture2D" path="res://art/floor_tread.png" id="4_tread"]
+[ext_resource type="Texture2D" path="res://art/wall_vent.png" id="5_vent"]
+[ext_resource type="Texture2D" path="res://art/stove.png" id="6_stove"]
+[ext_resource type="Texture2D" path="res://art/ship_console.png" id="7_console"]
+[ext_resource type="Texture2D" path="res://art/fuel_generator.png" id="8_generator"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
 size = Vector2(1600, 64)
@@ -26,6 +31,16 @@ texture = ExtResource("1_floor")
 expand_mode = 1
 stretch_mode = 1
 
+[node name="PassageTread" type="TextureRect" parent="Floor"]
+offset_left = 224.0
+offset_top = 96.0
+offset_right = 384.0
+offset_bottom = 152.0
+mouse_filter = 2
+texture = ExtResource("4_tread")
+expand_mode = 1
+stretch_mode = 1
+
 [node name="Walls" type="StaticBody2D" parent="."]
 
 [node name="TopTiles" type="TextureRect" parent="Walls"]
@@ -38,6 +53,16 @@ texture = ExtResource("3_wall")
 expand_mode = 1
 stretch_mode = 1
 
+[node name="Vents" type="TextureRect" parent="Walls/TopTiles"]
+offset_left = 128.0
+offset_top = 8.0
+offset_right = 176.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("5_vent")
+expand_mode = 1
+stretch_mode = 1
+
 [node name="BottomTiles" type="TextureRect" parent="Walls"]
 texture_filter = 1
 scale = Vector2(4, 4)
@@ -46,6 +71,15 @@ offset_right = 400.0
 offset_bottom = 944.0
 mouse_filter = 2
 texture = ExtResource("3_wall")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Vents" type="TextureRect" parent="Walls/BottomTiles"]
+offset_left = 296.0
+offset_right = 344.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("5_vent")
 expand_mode = 1
 stretch_mode = 1
 
@@ -82,6 +116,15 @@ texture = ExtResource("3_wall")
 expand_mode = 1
 stretch_mode = 1
 
+[node name="Vents" type="TextureRect" parent="Walls/UpperPartitionTiles"]
+offset_top = 72.0
+offset_right = 16.0
+offset_bottom = 80.0
+mouse_filter = 2
+texture = ExtResource("5_vent")
+expand_mode = 1
+stretch_mode = 1
+
 [node name="LowerPartitionTiles" type="TextureRect" parent="Walls"]
 texture_filter = 1
 scale = Vector2(4, 4)
@@ -91,6 +134,14 @@ offset_right = 976.0
 offset_bottom = 688.0
 mouse_filter = 2
 texture = ExtResource("3_wall")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Vents" type="TextureRect" parent="Walls/LowerPartitionTiles"]
+offset_right = 16.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("5_vent")
 expand_mode = 1
 stretch_mode = 1
 
@@ -115,9 +166,45 @@ position = Vector2(992, 224)
 shape = SubResource("RectangleShape2D_partition")
 
 [node name="WaterStation" parent="." instance=ExtResource("2_station")]
-position = Vector2(848, 496)
+position = Vector2(864, 480)
 
 [node name="LowerPartition" type="CollisionShape2D" parent="Walls"]
 position = Vector2(992, 768)
 shape = SubResource("RectangleShape2D_partition")
 
+
+[node name="CookingStation" parent="." instance=ExtResource("2_station")]
+position = Vector2(608, 384)
+
+[node name="Sprite2D" parent="CookingStation" index="2"]
+texture = ExtResource("6_stove")
+
+[node name="Name" parent="CookingStation" index="3"]
+text = "Stove"
+
+[node name="Prompt" parent="CookingStation" index="4"]
+text = "E: Cook"
+
+[node name="ShipConsole" parent="." instance=ExtResource("2_station")]
+position = Vector2(736, 672)
+
+[node name="Sprite2D" parent="ShipConsole" index="2"]
+texture = ExtResource("7_console")
+
+[node name="Name" parent="ShipConsole" index="3"]
+text = "Ship console"
+
+[node name="Prompt" parent="ShipConsole" index="4"]
+text = "E: Open console"
+
+[node name="FuelGenerator" parent="." instance=ExtResource("2_station")]
+position = Vector2(544, 544)
+
+[node name="Sprite2D" parent="FuelGenerator" index="2"]
+texture = ExtResource("8_generator")
+
+[node name="Name" parent="FuelGenerator" index="3"]
+text = "Fuel generator"
+
+[node name="Prompt" parent="FuelGenerator" index="4"]
+text = "E: Open fuel generator"
